@@ -27,14 +27,14 @@ function NoteList() {
     `${note.title} ${note.content}`.toLowerCase().includes(search.trim().toLowerCase())
   ).sort((a, b) => b.updatedAt - a.updatedAt)
 
-  // Create a blank note and open its URL.
+  // Create a lank note and open its URL.
   function newNote() {
     setSearch('')
     navigate(`/notes/${createNote()}`)
   }
 
-  // Fetch a quote and make a note using its author and text.
-  // Disable the button while loading and show an error if the request fails.
+  // Fetch a quote and make a note using its authorand text.
+  // Disable the buttonwhile loading and show an error if the request fails.
   async function newQuote() {
     setLoading(true)
     setError('')
@@ -51,6 +51,9 @@ function NoteList() {
       setLoading(false)
     }
   }
+
+
+
 
   return (
     <aside className="flex w-full shrink-0 flex-col rounded-2xl border border-black/5 bg-[#f0f0f3] p-4 dark:border-white/10 dark:bg-[#202020] md:w-[330px]">
@@ -164,7 +167,19 @@ function Settings() {
         <p className="muted mt-2 text-sm">{notes.length} notes saved in this browser.</p>
         <button className="mt-4 rounded-xl bg-white px-4 py-2 text-sm font-medium text-red-600 disabled:opacity-40 dark:bg-[#383838] dark:text-red-400" onClick={clearNotes} disabled={!notes.length}>Delete all notes</button>
       </div>
+
+      <a
+        href="https://github.com/Uyenochris/notes-app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="accent mt-6 block text-sm"
+      >
+        View Source Code on GitHub
+      </a>
+
     </section>
+
+
   )
 }
 
@@ -193,7 +208,7 @@ function NotFound({ message = 'Page not found' }) {
   )
 }
 
-// React Router shows the correct page based on the URL.
+// React Router shows the correct page based onthe URL.
 export default function App() {
   return (
     <Routes>
