@@ -1,0 +1,17 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { NotesProvider } from './NotesContext.jsx'
+import { ThemeProvider } from './ThemeContext.jsx'
+import App from './App.jsx'
+import './index.css'
+
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <ThemeProvider>
+      <NotesProvider><App /></NotesProvider>
+    </ThemeProvider>
+  </BrowserRouter>
+)
